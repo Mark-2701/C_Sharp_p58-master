@@ -41,7 +41,13 @@ namespace C_Sharp_P58.Oop
         float Avg();
         bool Search(int valueToSearch);
     }
-    class Array : IOtput, IMath
+    interface ISort
+    {
+        void SortAsc();
+        void SortDesc();
+        void SortByParam(bool isAsc);
+    }
+    class Array : IOtput, IMath, ISort
     {
         public int[] Data { get; set; } = [];
 
@@ -74,6 +80,21 @@ namespace C_Sharp_P58.Oop
         {
             Show();
             Console.Write(addon);
+        }
+
+        public void SortAsc()
+        {
+            Data.Sort();
+        }
+
+        public void SortByParam(bool isAsc)
+        {
+            if (isAsc) SortAsc(); else SortDesc();
+        }
+
+        public void SortDesc()
+        {
+            Data.Sort((a,b) => b.CompareTo(a));
         }
     }
 }
