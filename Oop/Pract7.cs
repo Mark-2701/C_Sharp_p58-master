@@ -8,7 +8,7 @@ namespace C_Sharp_P58.Oop
     {
         public void Run()
         {
-            Array arr = new() { Data = [1, 2, 3, 4, 5] };
+            Array arr = new() { Data = [6, 1, 2, 0, 3, 4, 5] };
             String addon;
             if (arr is IMath math)
             {
@@ -21,13 +21,60 @@ namespace C_Sharp_P58.Oop
                 otp.Show();
                 Console.WriteLine();
                 otp.Show(addon);
+                Console.WriteLine();
             }
             else
             {
                 Console.WriteLine("Object does not implement IOtput");
             }
+
+            if(arr is ISort srt)
+            {
+                bool? sortDirection = AskSortDirection();
+
+                if (sortDirection.HasValue)
+                {
+                    srt.SortByParam(sortDirection.Value);
+                    string label = sortDirection.Value ? " -- ASC --" : " -- DESC --";
+                    arr.Show(label);
+                    Console.WriteLine();
+                }
+                else
+                {
+                    Console.WriteLine("Сортування пропущено.");
+                }
+            }
+        }
+
+        private static bool? AskSortDirection()
+        {
+            while (true)
+            {
+                Console.WriteLine();
+                Console.WriteLine("Оберіть напрямок сортування масиву:");
+                Console.WriteLine("1 - За зростанням (ASC)");
+                Console.WriteLine("2 - За спаданням (DESC)");
+                Console.WriteLine("0 - Не сортувати");
+                Console.Write("Ваш вибір: ");
+
+                string? input = Console.ReadLine()?.Trim();
+
+                switch (input)
+                {
+                    case "1":
+                        return true;
+                    case "2":
+                        return false;
+                    case "0":
+                        return null;
+                    default:
+                        Console.WriteLine("Некоректний вибір. Введіть 1, 2 або 0.");
+                        break;
+                }
+            }
         }
     }
+
 
     interface IOtput
     {
