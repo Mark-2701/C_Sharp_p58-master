@@ -11,7 +11,7 @@ namespace C_Sharp_P58            // простори імен групують �
             Console.InputEncoding = Encoding.UTF8;
 
             Console.WriteLine("Платформа Microsoft .NET та мова програмування C#");
-            
+
             // Console.WriteLine("Передано параметри: ");
             // foreach(String arg in args) {
             //     Console.WriteLine(arg);
@@ -28,7 +28,8 @@ namespace C_Sharp_P58            // простори імен групують �
             // new Types.Structures().Run();
             // new Types.Pract3().Run();
             // new Types.Operators().Run();
-            new Types.Pract4().Run();
+            // new Types.Pract4().Run();
+            new Oop.Inheritance().Run();
         }
     }
 }
