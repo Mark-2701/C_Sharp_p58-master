@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace C_Sharp_P58.Generics
@@ -20,7 +21,14 @@ namespace C_Sharp_P58.Generics
 
             Console.WriteLine(Sum<int>(1, 2, 3, 4, 5));
             Console.WriteLine(Sum<string>("1", "2", "3", "4", "5"));
-
+            Console.WriteLine("------------------------------------");
+            Queue<int> queue = new();
+            Console.WriteLine("QUEUE");
+            queue.Enqueue(10);
+            queue.Enqueue(20);
+            queue.Enqueue(30);
+            try { while (true) Console.WriteLine(queue.Dequeue()); }
+            catch { Console.WriteLine("--- END ---"); }
         }
 
         // узагальнена функція, що повертає перший аргумент
@@ -61,6 +69,7 @@ namespace C_Sharp_P58.Generics
         }
 
     }
+
 }
 /* Generic - узагальнене програмування
  * Можна розглядати як розвиток шаблонного (template) програмування у С++
