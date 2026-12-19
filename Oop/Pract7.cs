@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
+// https://materials.itstep.org/content/8cc540e5-b27a-415b-aacc-080d1baeeab7/uk
 namespace C_Sharp_P58.Oop
 {
     internal class Pract7
@@ -12,11 +13,13 @@ namespace C_Sharp_P58.Oop
             String addon;
             if (arr is IMath math)
             {
-                addon = $" min: {math.Min()}, max: {math.Max()}, avg: {math.Avg():F2},includes 3: {math.Search(3)}, includes 7: {math.Search(7)} "; 
+                addon = $" min: {math.Min()}, max: {math.Max()}, avg: {
+                    math.Avg():F2}, includes 3: {
+                    math.Search(3)}, includes 7: {math.Search(7)}";
             }
             else addon = " -- END OF MESSAGE --";
 
-            if(arr is IOtput otp)
+            if(arr is IOutput otp)
             {
                 otp.Show();
                 Console.WriteLine();
@@ -25,98 +28,47 @@ namespace C_Sharp_P58.Oop
             }
             else
             {
-                Console.WriteLine("Object does not implement IOtput");
+                Console.WriteLine("Object does not implement IOutput");
             }
 
             if(arr is ISort srt)
             {
-                bool? sortDirection = AskSortDirection();
-
-                if (sortDirection.HasValue)
-                {
-                    srt.SortByParam(sortDirection.Value);
-                    string label = sortDirection.Value ? " -- ASC --" : " -- DESC --";
-                    arr.Show(label);
-                    Console.WriteLine();
-                }
-                else
-                {
-                    Console.WriteLine("Сортування пропущено.");
-                }
-            }
-        }
-
-        private static bool? AskSortDirection()
-        {
-            while (true)
-            {
+                srt.SortDesc();
+                arr.Show(" -- DESC --");
                 Console.WriteLine();
-                Console.WriteLine("Оберіть напрямок сортування масиву:");
-                Console.WriteLine("1 - За зростанням (ASC)");
-                Console.WriteLine("2 - За спаданням (DESC)");
-                Console.WriteLine("0 - Не сортувати");
-                Console.Write("Ваш вибір: ");
-
-                string? input = Console.ReadLine()?.Trim();
-
-                switch (input)
-                {
-                    case "1":
-                        return true;
-                    case "2":
-                        return false;
-                    case "0":
-                        return null;
-                    default:
-                        Console.WriteLine("Некоректний вибір. Введіть 1, 2 або 0.");
-                        break;
-                }
             }
         }
     }
 
-
-    interface IOtput
+    interface IOutput
     {
         void Show();
         void Show(String addon);
     }
     interface IMath
     {
-        int Max();
-        int Min();
-        float Avg();
-        bool Search(int valueToSearch);
+        int Max(); // — повертає максимум;
+        int Min(); // — повертає мінімум;
+        float Avg(); // — повертає середньоарифметичне;
+        bool Search(int valueToSearch); // — шукає valueSearch всередині контейнера даних.Повертає true, якщо значення знайдено.Повертає false, якщо значення не знайдено.
     }
     interface ISort
     {
-        void SortAsc();
-        void SortDesc();
-        void SortByParam(bool isAsc);
+        void SortAsc();  // — сортування за зростанням;
+        void SortDesc();  // — сортування за спаданням;
+        void SortByParam(bool isAsc);  // — сортування залежно від переданого параметра.
     }
-    class Array : IOtput, IMath, ISort
+    class Array : IOutput, IMath, ISort
     {
         public int[] Data { get; set; } = [];
 
-        public float Avg()
-        {
-            return (float)Data.Average();
-        }
+        public float Avg() => (float)Data.Average();
+        
+        public int Max() => Data.Max();
 
-        public int Max()
-        {
-            return Data.Max();
-        }
+        public int Min() => Data.Min();
 
-        public int Min()
-        {
-            return Data.Min();
-        }
-
-        public bool Search(int valueToSearch)
-        {
-            return Data.Any(x => x == valueToSearch);
-        }
+        public bool Search(int valueToSearch) => Data.Any(x => x == valueToSearch);
 
         public void Show()
         {
@@ -145,3 +97,12 @@ namespace C_Sharp_P58.Oop
         }
     }
 }
+/* Завдання 1
+Створіть інтерфейс IOutput. У ньому має бути два методи:
+void Show() — відображає інформацію;
+void Show(string info) — відображає інформацію та інформаційне повідомлення, яке було вказано в параметрі info.
+Створіть клас Array (масив цілого типу) з необхідними методами. Цей клас має імплементувати інтерфейс IOutput.
+Метод Show() — відображає на екран елементи масиву.
+Метод Show(string info) — відображає на екран елементи масиву та інформаційне повідомлення, зазначене в параметрі info.
+Напишіть код для тестування отриманої функціональності.
+ */
