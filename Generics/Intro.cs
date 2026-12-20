@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace C_Sharp_P58.Generics
@@ -12,22 +11,21 @@ namespace C_Sharp_P58.Generics
         {
             Console.WriteLine("Generic - узагальнене програмування");
             Type dbl = typeof(double);
-            Console.WriteLine(FirstG<int>(10, 20));
-            Console.WriteLine(MaxG<int>(2, 12));
-            Console.WriteLine(MaxG<string>("2", "12"));
-            Console.WriteLine(Max<int>(1, 2, 3, 4));
-            Console.WriteLine(Max<int>(2, 3, 4));
-            Console.WriteLine(Max<int>([2, 3, 4]));
+            Console.WriteLine( FirstG<int>(10,20) );
+            Console.WriteLine( MaxG<int>(2, 12) );
+            Console.WriteLine( MaxG<string>("2", "12") );
+            Console.WriteLine( Max<int>(1,2,3,4) );
+            Console.WriteLine( Max<int>(2,3,4) );
+            Console.WriteLine( Max<int>( [2,3,4] ) );
 
-            Console.WriteLine(Sum<int>(1, 2, 3, 4, 5));
-            Console.WriteLine(Sum<string>("1", "2", "3", "4", "5"));
-            Console.WriteLine("------------------------------------");
-            Queue<int> queue = new();
-            Console.WriteLine("QUEUE");
-            queue.Enqueue(10);
-            queue.Enqueue(20);
-            queue.Enqueue(30);
-            try { while (true) Console.WriteLine(queue.Dequeue()); }
+            Console.WriteLine( Sum<int>(1,2,3,4,5) );
+            Console.WriteLine( Sum<string>("1","2","3","4","5") );
+            Console.WriteLine("--------------------------");
+            Stack<int> stack = new();
+            stack.Push(10);
+            stack.Push(20);
+            stack.Push(30);
+            try { while(true) Console.WriteLine(stack.Pop()); }
             catch { Console.WriteLine("--- END ---"); }
         }
 
@@ -39,7 +37,7 @@ namespace C_Sharp_P58.Generics
         // 
         //       вимагаємо, щоб Т імплементовував інтерфейс порівняння    
         //                           |
-        public T MaxG<T>(T x, T y) where T : IComparable<T> =>
+        public T MaxG<T>(T x, T y) where T : IComparable<T> => 
             x.CompareTo(y) > 0 ? x : y;
 
         // Варіадичні функції/методи або "варіадіки" (variadic) -
@@ -48,9 +46,9 @@ namespace C_Sharp_P58.Generics
         public T Max<T>(params T[] args) where T : IComparable<T>
         {
             T max = args[0];
-            foreach (T x in args)
+            foreach(T x in args)
             {
-                if (x.CompareTo(max) > 0)
+                if(x.CompareTo(max) > 0 )
                 {
                     max = x;
                 }
@@ -69,7 +67,6 @@ namespace C_Sharp_P58.Generics
         }
 
     }
-
 }
 /* Generic - узагальнене програмування
  * Можна розглядати як розвиток шаблонного (template) програмування у С++
