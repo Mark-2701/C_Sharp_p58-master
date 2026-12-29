@@ -62,137 +62,11 @@ namespace C_Sharp_P58.Hometasks
 
         public double RectangleArea(double w, double h) => w * h;
 
-        public class CreditCard
-        {
-            public string CardNumber { get; }
-            public string OwnerName { get; }
-            public DateTime ExpiryDate { get; }
-            private int _pin;
-            public decimal CreditLimit { get; set; }
-            public decimal Balance { get; private set; }
-            public decimal TargetAmount { get; set; }
-
-            public event Action<decimal>? OnDeposit;
-            public event Action<decimal>? OnWithdraw;
-            public event Action? OnCreditStarted;
-            public event Action<decimal>? OnTargetReached;
-            public event Action? OnPinChanged;
-
-            private bool _creditInUse;
-
-            public CreditCard(string cardNumber, string ownerName, DateTime expiryDate,
-                              int pin, decimal creditLimit, decimal balance = 0)
-            {
-                CardNumber = cardNumber;
-                OwnerName = ownerName;
-                ExpiryDate = expiryDate;
-                _pin = pin;
-                CreditLimit = creditLimit;
-                Balance = balance;
-            }
-
-            public bool VerifyPin(int pin) => _pin == pin;
-
-            public void Deposit(decimal amount, int pin)
-            {
-                if (!VerifyPin(pin)) { Console.WriteLine("Невірний PIN."); return; }
-                if (amount <= 0) { Console.WriteLine("Сума має бути > 0."); return; }
-
-                Balance += amount;
-                OnDeposit?.Invoke(amount);
-
-                if (_creditInUse && Balance >= 0)
-                {
-                    _creditInUse = false;
-                    Console.WriteLine("Кредит погашено.");
-                }
-
-                if (TargetAmount > 0 && Balance >= TargetAmount)
-                    OnTargetReached?.Invoke(Balance);
-            }
-
-            public bool Withdraw(decimal amount, int pin)
-            {
-                if (!VerifyPin(pin)) { Console.WriteLine("Невірний PIN."); return false; }
-                if (amount <= 0) { Console.WriteLine("Сума має бути > 0."); return false; }
-
-                decimal available = Balance + CreditLimit;
-                if (amount > available)
-                {
-                    Console.WriteLine("Недостатньо коштів.");
-                    return false;
-                }
-
-                bool willUseCredit = amount > Balance;
-                Balance -= amount;
-                OnWithdraw?.Invoke(amount);
-
-                if (willUseCredit && !_creditInUse)
-                {
-                    _creditInUse = true;
-                    OnCreditStarted?.Invoke();
-                }
-
-                return true;
-            }
-
-            public bool ChangePin(int oldPin, int newPin)
-            {
-                if (!VerifyPin(oldPin)) { Console.WriteLine("Невірний старий PIN."); return false; }
-                if (newPin < 1000 || newPin > 9999) { Console.WriteLine("PIN 4-значний."); return false; }
-                _pin = newPin;
-                OnPinChanged?.Invoke();
-                return true;
-            }
-
-            public override string ToString() =>
-                $"Картка {CardNumber} ({OwnerName}), до {ExpiryDate:MM/yyyy}, " +
-                $"баланс: {Balance:F2}, ліміт: {CreditLimit:F2}";
-        }
-
         private const string Vowels = "aeiouAEIOUаеєиіїоуюяАЕЄИІЇОУЮЯ";
 
         public int CountVowels(string s) => s.Count(c => Vowels.Contains(c));
         public int CountConsonants(string s) => s.Count(c => char.IsLetter(c) && !Vowels.Contains(c));
         public int GetLength(string s) => s.Length;
-
-        public void PrintToScreen(string message) =>
-            Console.WriteLine("[ЕКРАН] " + message);
-
-        public void WriteToFile(string message)
-        {
-            string path = "log.txt";
-            File.AppendAllText(path, $"[{DateTime.Now:HH:mm:ss}] {message}{Environment.NewLine}");
-            Console.WriteLine("[ФАЙЛ] Записано у " + path);
-        }
-
-        public bool CheckPositive(int n)
-        {
-            Console.WriteLine($"  Перевірка 'позитивне' для {n}: {(n > 0 ? "OK" : "FAIL")}");
-            return n > 0;
-        }
-
-        public bool CheckEven(int n)
-        {
-            Console.WriteLine($"  Перевірка 'парне' для {n}: {(n % 2 == 0 ? "OK" : "FAIL")}");
-            return n % 2 == 0;
-        }
-
-        public bool CheckLessThan100(int n)
-        {
-            Console.WriteLine($"  Перевірка '< 100' для {n}: {(n < 100 ? "OK" : "FAIL")}");
-            return n < 100;
-        }
-
-        public Func<int, bool> BuildChain(params Func<int, bool>[] checks)
-        {
-            return n =>
-            {
-                foreach (var check in checks)
-                    if (!check(n)) return false;
-                return true;
-            };
-        }
 
         public void Run()
         {
@@ -220,25 +94,6 @@ namespace C_Sharp_P58.Hometasks
             Console.WriteLine($"Чи 5 позитивне? {isPositive(5)}");
             Console.WriteLine();
 
-            Console.WriteLine("ЗАВДАННЯ 3");
-            var card = new CreditCard("1234-5678-9012-3456", "Іваненко І.І.",
-                                      DateTime.Now.AddYears(3), 1234, 5000m, 1000m);
-            card.TargetAmount = 1500m;
-
-            card.OnDeposit += amt => Console.WriteLine($"[ПОДІЯ] Поповнення на {amt:F2}");
-            card.OnWithdraw += amt => Console.WriteLine($"[ПОДІЯ] Витрата {amt:F2}");
-            card.OnCreditStarted += () => Console.WriteLine("[ПОДІЯ] Почато використання кредиту!");
-            card.OnTargetReached += bal => Console.WriteLine($"[ПОДІЯ] Досягнуто цільової суми! Баланс: {bal:F2}");
-            card.OnPinChanged += () => Console.WriteLine("[ПОДІЯ] PIN змінено.");
-
-            Console.WriteLine(card);
-            card.Deposit(400m, 1234);
-            card.Deposit(200m, 1234);
-            card.Withdraw(2000m, 1234);
-            card.ChangePin(1234, 5678);
-            Console.WriteLine(card);
-            Console.WriteLine();
-
             Console.WriteLine("ЗАВДАННЯ 4");
             string text = "Hello, World! Привіт, Світ!";
             Func<string, int> vowelCounter = CountVowels;
@@ -250,24 +105,6 @@ namespace C_Sharp_P58.Hometasks
             Console.WriteLine($"Приголосних: {consonantCounter(text)}");
             Console.WriteLine($"Довжина: {lengthGetter(text)}");
             Console.WriteLine();
-
-            Console.WriteLine("ЗАВДАННЯ 5");
-            Action<string> multi = PrintToScreen;
-            multi += WriteToFile;
-            multi("Тестове повідомлення через багатоадресатний делегат");
-            multi("Ще одне повідомлення");
-            Console.WriteLine();
-
-            Console.WriteLine("ЗАВДАННЯ 6");
-            var chain = BuildChain(CheckPositive, CheckEven, CheckLessThan100);
-            int[] testValues = { 4, 101, -2, 50, 7 };
-            foreach (var v in testValues)
-            {
-                Console.WriteLine($"Число {v}:");
-                bool ok = chain(v);
-                Console.WriteLine($"  Результат: {(ok ? "ПРОЙШЛО" : "НЕ ПРОЙШЛО")}\n");
-            }
         }
     }
 }
-
